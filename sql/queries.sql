@@ -52,3 +52,21 @@ FROM counted
 WHERE payments_in_10min >= 8
 GROUP BY customer_id
 ORDER BY max_payments_in_10min DESC;
+
+
+
+-- name: instant_within_5s_by_hour
+SELECT
+    CAST(strftime('%H', timestamp) AS INTEGER) AS hour_of_day,
+    COUNT(*) AS instant_payments,
+    SUM(CASE WHEN processing_seconds <= 5
+        THEN 1 ELSE 0 END) AS within_5s,
+    ROUND(
+        100.0 * SUM(CASE WHEN processing_seconds <= 5
+        THEN 1 ELSE 0 END) / COUNT(*), 2
+    ) AS within_5s_pct
+FROM payments
+WHERE method = 'SEPA_INSTANT'
+AND status = 'SETTLED'
+GROUP BY hour_of_day
+ORDER BY hour_of_day;

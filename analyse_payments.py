@@ -61,10 +61,31 @@ f = res["failure_rate_by_method"]
 ax[0, 0].bar(f["method"], f["failure_rate_pct"], color="#1565c0")
 ax[0, 0].set_title("Failure rate by method (%)")
 h = res["instant_within_10s_by_hour"]
-ax[0, 1].plot(h["hour_of_day"], h["within_10s_pct"], marker="o", color="#2e7d32")
-ax[0, 1].axhline(95, ls="--", lw=0.8, color="grey"); ax[0, 1].set_ylim(0, 100)
-ax[0, 1].set_title("Instant payments within 10 s, by hour (%)")
+
+# Compare instant payment performance within 5 and 10 seconds
+h5 = res["instant_within_5s_by_hour"]
+h10 = res["instant_within_10s_by_hour"]
+
+ax[0, 1].plot(
+    h5["hour_of_day"],
+    h5["within_5s_pct"],
+    marker="o",
+    label="Within 5 seconds"
+)
+
+ax[0, 1].plot(
+    h10["hour_of_day"],
+    h10["within_10s_pct"],
+    marker="s",
+    label="Within 10 seconds"
+)
+
+ax[0, 1].set_ylim(0, 100)
+ax[0, 1].set_title("Instant Payment Performance (%)")
 ax[0, 1].set_xlabel("Hour of day")
+ax[0, 1].set_ylabel("Completion percentage")
+ax[0, 1].legend()
+
 d = res["daily_volume_by_method"].pivot(index="day", columns="method", values="payments")
 d.plot(ax=ax[1, 0], legend=True); ax[1, 0].set_title("Daily payments by method"); ax[1, 0].set_xlabel("")
 fr = res["failure_reasons_by_method"].groupby("failure_reason")["cases"].sum().sort_values()

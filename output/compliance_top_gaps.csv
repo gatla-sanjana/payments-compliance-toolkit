@@ -1,0 +1,16 @@
+provider,req_id,area,requirement,score,weight,gap_points
+Provider_A,R12,Instant payments,Instant payments are completed within 10 seconds end to end,2,3,3
+Provider_A,R02,Authentication,SCA exemptions and transaction risk analysis are documented and monitored,2,2,2
+Provider_A,R06,Risk management,Operational and security risk framework is in place and reviewed regularly,2,2,2
+Provider_A,R07,Reporting,Fraud statistics are reported to the supervisor,2,2,2
+Provider_A,R14,Instant payments,Verification of payee is offered before the payment is confirmed,2,2,2
+Provider_B,R12,Instant payments,Instant payments are completed within 10 seconds end to end,1,3,6
+Provider_B,R02,Authentication,SCA exemptions and transaction risk analysis are documented and monitored,1,2,4
+Provider_B,R14,Instant payments,Verification of payee is offered before the payment is confirmed,1,2,4
+Provider_B,R16,Fraud,Real-time fraud monitoring is applied to instant payments,1,2,4
+Provider_B,R04,Open banking,Secure interface for authorised third-party providers (account information and payment initiation),2,3,3
+Provider_C,R12,Instant payments,Instant payments are completed within 10 seconds end to end,0,3,9
+Provider_C,R04,Open banking,Secure interface for authorised third-party providers (account information and payment initiation),1,3,6
+Provider_C,R05,Incident management,Major operational or security incidents are reported to the supervisor within the required time,1,3,6
+Provider_C,R11,Instant payments,Can send and receive euro instant payments 24/7/365,1,3,6
+Provider_C,R14,Instant payments,Verification of payee is offered before the payment is confirmed,0,2,6

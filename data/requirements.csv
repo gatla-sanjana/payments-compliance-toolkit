@@ -1,0 +1,21 @@
+req_id,area,source,requirement,weight
+R01,Authentication,PSD2 / ZADiG 2018,Strong customer authentication (SCA) applied to electronic payments and online account access,3
+R02,Authentication,PSD2 / ZADiG 2018,SCA exemptions and transaction risk analysis are documented and monitored,2
+R03,Authentication,PSD2 / ZADiG 2018,Authentication code is linked dynamically to the amount and the payee,2
+R04,Open banking,PSD2 / ZADiG 2018,Secure interface for authorised third-party providers (account information and payment initiation),3
+R05,Incident management,PSD2 / ZADiG 2018,Major operational or security incidents are reported to the supervisor within the required time,3
+R06,Risk management,PSD2 / ZADiG 2018,Operational and security risk framework is in place and reviewed regularly,2
+R07,Reporting,PSD2 / ZADiG 2018,Fraud statistics are reported to the supervisor,2
+R08,Customer protection,PSD2 / ZADiG 2018,Customer funds are safeguarded (for payment and e-money institutions),3
+R09,Customer protection,PSD2 / ZADiG 2018,Complaint handling procedure with set response times,1
+R10,Customer protection,PSD2 / ZADiG 2018,Charges and execution times are explained clearly to customers,1
+R11,Instant payments,SEPA Instant / Instant Payments Regulation,Can send and receive euro instant payments 24/7/365,3
+R12,Instant payments,SEPA Instant / Instant Payments Regulation,Instant payments are completed within 10 seconds end to end,3
+R13,Instant payments,SEPA Instant / Instant Payments Regulation,Charges for instant payments are not higher than for standard credit transfers,2
+R14,Instant payments,SEPA Instant / Instant Payments Regulation,Verification of payee is offered before the payment is confirmed,2
+R15,Instant payments,SEPA Instant / Instant Payments Regulation,Customers are screened against sanctions lists regularly (not every payment),2
+R16,Fraud,SEPA Instant / Instant Payments Regulation,Real-time fraud monitoring is applied to instant payments,2
+R17,Resilience,ICT resilience (DORA),Business continuity and disaster recovery plans are tested,2
+R18,Security,SWIFT Customer Security Programme,Access controls protect the connection to payment infrastructure such as SWIFT,3
+R19,Clearing and settlement,TARGET2 / T2S operations,Settlement positions are reconciled daily with the clearing and settlement system,2
+R20,Records,General good practice,Audit trail of payment messages is kept and can be retrieved,1

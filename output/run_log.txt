@@ -1,0 +1,74 @@
+
+== failure_rate_by_method ==
+      method  payments  failed  failure_rate_pct  avg_amount_eur
+        CARD      9938     291              2.93           54.18
+SEPA_INSTANT      4027     113              2.81          422.21
+       SWIFT      1001      18              1.80         5918.76
+     SEPA_CT      5095      54              1.06          379.36
+
+== instant_within_10s_by_hour ==
+ hour_of_day  instant_payments  within_10s  within_10s_pct
+           0                32          32          100.00
+           1                36          36          100.00
+           2                32          17           53.13
+           3                31          18           58.06
+           4                29          29          100.00
+           5                62          61           98.39
+           6               101          99           98.02
+           7               183         180           98.36
+           8               219         218           99.54
+           9               278         276           99.28
+          10               244         242           99.18
+          11               254         253           99.61
+
+== failure_reasons_by_method ==
+      method     failure_reason  cases  share_of_method_failures_pct
+        CARD INSUFFICIENT_FUNDS     99                          34.0
+        CARD    TECHNICAL_ERROR     88                          30.2
+        CARD         SCA_FAILED     66                          22.7
+        CARD     ACCOUNT_CLOSED     22                           7.6
+        CARD      SANCTIONS_HIT     16                           5.5
+     SEPA_CT    TECHNICAL_ERROR     19                          35.2
+     SEPA_CT INSUFFICIENT_FUNDS     18                          33.3
+     SEPA_CT         SCA_FAILED      9                          16.7
+     SEPA_CT     ACCOUNT_CLOSED      6                          11.1
+     SEPA_CT      SANCTIONS_HIT      2                           3.7
+SEPA_INSTANT INSUFFICIENT_FUNDS     38                          33.6
+SEPA_INSTANT    TECHNICAL_ERROR     33                          29.2
+
+== daily_volume_by_method ==
+       day       method  payments  total_eur
+2026-10-01         CARD       322   18174.36
+2026-10-01      SEPA_CT       163   59992.10
+2026-10-01 SEPA_INSTANT       132   18223.13
+2026-10-01        SWIFT        29  107592.61
+2026-10-02         CARD       334   19344.99
+2026-10-02      SEPA_CT       194   69098.91
+2026-10-02 SEPA_INSTANT       124   14203.18
+2026-10-02        SWIFT        32  142363.94
+2026-10-03         CARD       297   16169.25
+2026-10-03      SEPA_CT       151   63069.01
+2026-10-03 SEPA_INSTANT       137   15594.66
+2026-10-03        SWIFT        31  165538.94
+
+== largest_payments ==
+ txn_id           timestamp  customer_id       method  amount_eur country  status
+   L004 2026-10-18 11:00:00         2349 SEPA_INSTANT   398997.59      AT SETTLED
+   L003 2026-10-22 10:00:00         2908 SEPA_INSTANT   267174.07      AT SETTLED
+   L001 2026-10-11 12:00:00         1848 SEPA_INSTANT   229982.39      AT SETTLED
+   L000 2026-10-08 12:00:00         2292 SEPA_INSTANT   195411.33      AT SETTLED
+   L002 2026-10-16 08:00:00         1991 SEPA_INSTANT   166609.76      AT SETTLED
+T103045 2026-10-05 02:24:23         2969        SWIFT    96865.23      DE SETTLED
+T119429 2026-10-21 14:45:25         2206        SWIFT    87176.96      IT SETTLED
+T115616 2026-10-05 14:30:05         2611        SWIFT    77314.90      AT SETTLED
+T110083 2026-10-13 10:10:59         1641        SWIFT    71731.27      GB SETTLED
+T113191 2026-10-27 16:30:35         2453        SWIFT    66717.21      IT SETTLED
+
+== velocity_flags ==
+ customer_id  max_payments_in_10min          first_seen
+        9004                     14 2026-10-15 13:04:40
+        9003                     14 2026-10-18 14:04:40
+        9002                     14 2026-10-14 16:04:40
+        9001                     14 2026-10-22 07:04:40
+
+Saved Excel report and dashboard.

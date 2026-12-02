@@ -70,3 +70,33 @@ WHERE method = 'SEPA_INSTANT'
 AND status = 'SETTLED'
 GROUP BY hour_of_day
 ORDER BY hour_of_day;
+
+
+
+-- name: instant_processing_summary
+SELECT
+    COUNT(*) AS total_payments,
+    ROUND(AVG(processing_seconds), 2) AS avg_seconds,
+    SUM(CASE
+        WHEN processing_seconds <= 5 THEN 1
+        ELSE 0
+    END) AS within_5s,
+    SUM(CASE
+        WHEN processing_seconds <= 10 THEN 1
+        ELSE 0
+    END) AS within_10s,
+    ROUND(
+        100.0 * SUM(CASE
+            WHEN processing_seconds <= 5 THEN 1
+            ELSE 0
+        END) / COUNT(*), 2
+    ) AS within_5s_pct,
+    ROUND(
+        100.0 * SUM(CASE
+            WHEN processing_seconds <= 10 THEN 1
+            ELSE 0
+        END) / COUNT(*), 2
+    ) AS within_10s_pct
+FROM payments
+WHERE method = 'SEPA_INSTANT'
+AND status = 'SETTLED';

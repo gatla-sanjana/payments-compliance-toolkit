@@ -1,4 +1,3 @@
-
 # Methodology – Payments Compliance Assessment
 
 ## 1. Purpose

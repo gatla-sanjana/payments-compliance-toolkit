@@ -19,6 +19,25 @@ parts = re.split(r"^-- name: (\w+)\s*$", text, flags=re.M)
 queries = {parts[i]: parts[i + 1].strip() for i in range(1, len(parts), 2)}
 res = {name: pd.read_sql_query(sql, con) for name, sql in queries.items()}
 
+# Calculate 95th percentile processing time for settled instant payments
+instant_df = df[
+    (df["method"] == "SEPA_INSTANT") &
+    (df["status"] == "SETTLED")
+]
+
+percentile_results = pd.DataFrame([{
+    "total_payments": len(instant_df),
+    "average_processing_seconds": round(
+        instant_df["processing_seconds"].mean(), 2
+    ),
+    "95th_percentile_seconds": round(
+        instant_df["processing_seconds"].quantile(0.95), 2
+    )
+}])
+
+res["instant_processing_percentiles"] = percentile_results
+
+
 for name, r in res.items():
     print(f"\n== {name} ==")
     print(r.head(12).to_string(index=False))
